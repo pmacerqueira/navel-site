@@ -28,6 +28,7 @@ const AguardarAprovacao = lazy(() => import('./pages/AguardarAprovacao'))
 const AreaReservada = lazy(() => import('./pages/AreaReservada'))
 const Admin = lazy(() => import('./pages/Admin'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Campanha = lazy(() => import('./pages/Campanha'))
 
 function PageLoader() {
   return (
@@ -55,6 +56,7 @@ function App() {
           <Route path="/novidades" element={<Navigate to="/catalogos" replace />} />
           <Route path="/contacto" element={<Contacto />} />
           <Route path="/contactos" element={<Navigate to="/contacto" replace />} />
+          <Route path="/campanhas/:slug" element={<Campanha />} />
           <Route path="/privacidade" element={<Privacidade />} />
           <Route path="/rgpd" element={<Rgpd />} />
           <Route path="/condicoes-gerais" element={<CondicoesGerais />} />

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './LanguageSwitcher'
+import SocialLinks from './SocialLinks'
 import { useAuth } from '../contexts/AuthContext'
 import { NAV_ITEMS } from '../constants'
 
@@ -83,6 +84,7 @@ export default function Header() {
             </ul>
           </nav>
           <div className="header__auth">
+            <SocialLinks className="header__social" />
             <LanguageSwitcher />
             <Link
               to={isApproved ? '/area-reservada' : '/login'}

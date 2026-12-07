@@ -1,14 +1,24 @@
 /**
  * Utilitários para consentimento de cookies (RGPD)
+ * Valor guardado: 'true' (aceitou estatística/marketing) ou 'false' (recusou).
  */
 
 export const CONSENT_KEY = 'navel-cookies-accepted'
 
-export function hasCookieConsent() {
-  if (typeof window === 'undefined') return false
+function readConsent() {
+  if (typeof window === 'undefined') return null
   try {
-    return localStorage.getItem(CONSENT_KEY) === 'true'
+    return localStorage.getItem(CONSENT_KEY)
   } catch {
-    return false
+    return null
   }
+}
+
+export function hasCookieConsent() {
+  return readConsent() === 'true'
+}
+
+export function hasConsentDecision() {
+  const v = readConsent()
+  return v === 'true' || v === 'false'
 }

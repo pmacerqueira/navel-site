@@ -13,7 +13,7 @@ Site institucional da **José Gonçalves Cerqueira (NAVEL-AÇORES), Lda.** — m
 | Comando | Uso |
 |--------|-----|
 | `npm install` | Instalar dependências |
-| `npm run dev` | Servidor local (http://localhost:3000) |
+| `npm run dev` | Servidor local (http://localhost:3100) |
 | `npm run build` | Build de produção → `dist/` |
 | `npm run preview` | Pré-visualizar o build |
 | **`OPTIMIZAR.bat`** | Pipeline completo: thumbnails, otimizar imagens, build, ZIP para cPanel (fallback legado) |

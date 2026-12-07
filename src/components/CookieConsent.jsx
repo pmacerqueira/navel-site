@@ -1,25 +1,25 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { CONSENT_KEY, hasCookieConsent } from '../utils/consent'
+import { CONSENT_KEY, hasConsentDecision } from '../utils/consent'
 
 export default function CookieConsent() {
   const { t } = useTranslation()
-  /* Mostra a barra por defeito; esconde apenas se já tiver consentimento (evita flash) */
+  /* Mostra a barra por defeito; esconde apenas se já tiver decidido (evita flash) */
   const [visible, setVisible] = useState(true)
 
   useEffect(() => {
-    if (hasCookieConsent()) setVisible(false)
+    if (hasConsentDecision()) setVisible(false)
   }, [])
 
-  function handleAccept() {
+  function decide(accepted) {
     try {
-      localStorage.setItem(CONSENT_KEY, 'true')
-      setVisible(false)
-      window.dispatchEvent(new CustomEvent('navel-cookies-accepted'))
+      localStorage.setItem(CONSENT_KEY, accepted ? 'true' : 'false')
+      if (accepted) window.dispatchEvent(new CustomEvent('navel-cookies-accepted'))
     } catch {
-      setVisible(false)
+      /* localStorage indisponível */
     }
+    setVisible(false)
   }
 
   if (!visible) return null
@@ -42,13 +42,22 @@ export default function CookieConsent() {
           </Link>
           .
         </p>
-        <button
-          type="button"
-          className="btn btn--primary btn--sm cookie-consent__btn"
-          onClick={handleAccept}
-        >
-          {t('cookies.accept')}
-        </button>
+        <div className="cookie-consent__actions">
+          <button
+            type="button"
+            className="btn btn--outline btn--sm cookie-consent__btn"
+            onClick={() => decide(false)}
+          >
+            {t('cookies.reject')}
+          </button>
+          <button
+            type="button"
+            className="btn btn--primary btn--sm cookie-consent__btn"
+            onClick={() => decide(true)}
+          >
+            {t('cookies.accept')}
+          </button>
+        </div>
       </div>
     </div>
   )

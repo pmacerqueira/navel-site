@@ -8,6 +8,8 @@ export default function Admin() {
   const { user, signOut, refreshAdminPendingCount } = useAuth()
   const [pending, setPending] = useState([])
   const [loading, setLoading] = useState(true)
+  const [subscribers, setSubscribers] = useState([])
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     refreshAdminPendingCount()
@@ -24,7 +26,21 @@ export default function Admin() {
       })
       .catch(() => setPending([]))
       .finally(() => setLoading(false))
+    supabase.from('newsletter_subscribers').select('id, email, origem, created_at').order('created_at', { ascending: false })
+      .then(({ data, error }) => {
+        if (!error && data) setSubscribers(data)
+      })
   }, [])
+
+  const copyEmails = async () => {
+    try {
+      await navigator.clipboard.writeText(subscribers.map((s) => s.email).join('; '))
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2500)
+    } catch {
+      /* clipboard bloqueado */
+    }
+  }
 
   const approve = async (id) => {
     if (!supabase) return
@@ -78,6 +94,32 @@ export default function Admin() {
                   </li>
                 ))}
               </ul>
+            )}
+          </div>
+
+          <div className="admin-panel__content">
+            <h2>{t('auth.newsletterTitle', { count: subscribers.length })}</h2>
+            {subscribers.length === 0 ? (
+              <p className="text-muted">{t('auth.newsletterEmpty')}</p>
+            ) : (
+              <>
+                <button type="button" className="btn btn--outline btn--sm" onClick={copyEmails}>
+                  {copied ? t('share.copied') : t('auth.newsletterCopy')}
+                </button>
+                <ul className="admin-list">
+                  {subscribers.map((s) => (
+                    <li key={s.id} className="admin-list__item">
+                      <div>
+                        <strong>{s.email}</strong>
+                        <span className="admin-list__date">
+                          {new Date(s.created_at).toLocaleDateString()}
+                          {s.origem ? ` · ${s.origem}` : ''}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
           </div>
         </div>

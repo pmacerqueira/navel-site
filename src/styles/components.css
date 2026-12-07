@@ -471,6 +471,80 @@
   border-color: var(--color-primary);
 }
 
+/* Redes sociais no cabeçalho: brancas sobre o vermelho, mesma altura do idioma/Entrar */
+.header__social {
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+.header__social .social-links__link {
+  min-width: 36px;
+  min-height: 36px;
+  width: 36px;
+  height: 36px;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.12);
+}
+.header__social svg {
+  width: 18px;
+  height: 18px;
+}
+@media (min-width: 1025px) and (max-width: 1320px) {
+  .header__social .social-links__link {
+    min-width: 32px;
+    min-height: 32px;
+    width: 32px;
+    height: 32px;
+  }
+  .header__social svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (max-width: 1024px) {
+  .header__social {
+    gap: var(--space-xs);
+  }
+  .header__social .social-links__link {
+    min-width: 28px;
+    min-height: 28px;
+    width: 28px;
+    height: 28px;
+  }
+  .header__social svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+/* Em telemóvel o cabeçalho já não tem folga; os ícones ficam no hero */
+@media (max-width: 600px) {
+  .social-links.header__social {
+    display: none;
+  }
+}
+
+/* Variante sempre com as cores das marcas (hero da página inicial) */
+.social-links--brand .social-links__link {
+  color: #fff;
+  border-color: transparent;
+  font-size: 0.9rem;
+}
+.social-links--brand .social-links__link--facebook {
+  background: #1877f2;
+}
+.social-links--brand .social-links__link--instagram {
+  background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888);
+}
+.social-links--brand .social-links__handle {
+  color: rgba(255, 255, 255, 0.85);
+}
+.social-links--brand .social-links__link:hover,
+.social-links--brand .social-links__link:focus-visible {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
 /* Desktop intermédio: reduzir densidade para evitar sobreposição menu/header auth */
 @media (min-width: 1025px) and (max-width: 1320px) {
   .header__inner {
@@ -760,6 +834,11 @@
 .cookie-consent__btn {
   flex-shrink: 0;
 }
+.cookie-consent__actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
 
 .footer__brand-logo {
   display: inline-block;
@@ -777,6 +856,60 @@
   font-size: 0.9rem;
   max-width: 28ch;
 }
+.footer__follow {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: var(--space-md) 0 var(--space-xs);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.social-links__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.social-links--labels .social-links__link {
+  padding: 0 var(--space-md);
+  font-weight: 600;
+}
+.social-links__handle {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+.social-links__link:hover,
+.social-links__link:focus-visible {
+  color: #fff;
+  border-color: transparent;
+}
+.social-links__link:hover .social-links__handle,
+.social-links__link:focus-visible .social-links__handle {
+  color: inherit;
+}
+.social-links__link--facebook:hover,
+.social-links__link--facebook:focus-visible {
+  background: #1877f2;
+}
+.social-links__link--instagram:hover,
+.social-links__link--instagram:focus-visible {
+  background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888);
+}
+
 .footer__heading {
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -864,8 +997,8 @@
   color: var(--color-primary-light);
 }
 
-/* WhatsApp floating button */
-.whatsapp-btn {
+/* Messenger floating button */
+.messenger-btn {
   position: fixed;
   bottom: var(--space-lg);
   right: var(--space-lg);
@@ -875,18 +1008,18 @@
   justify-content: center;
   width: 56px;
   height: 56px;
-  background: #25d366;
+  background: linear-gradient(45deg, #0866ff 0%, #a033ff 60%, #ff5c87 100%);
   color: #fff;
   border-radius: 50%;
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+  box-shadow: 0 4px 16px rgba(8, 102, 255, 0.45);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.whatsapp-btn:hover {
+.messenger-btn:hover {
   transform: scale(1.08);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+  box-shadow: 0 6px 20px rgba(8, 102, 255, 0.5);
   color: #fff;
 }
-.whatsapp-btn__tooltip {
+.messenger-btn__tooltip {
   position: absolute;
   right: calc(100% + var(--space-md));
   white-space: nowrap;
@@ -901,24 +1034,24 @@
   transform: translateX(4px);
   transition: opacity 0.2s, transform 0.2s;
 }
-.whatsapp-btn:hover .whatsapp-btn__tooltip {
+.messenger-btn:hover .messenger-btn__tooltip {
   opacity: 1;
   transform: translateX(0);
 }
-.whatsapp-btn:focus-visible {
-  outline: 2px solid #25d366;
+.messenger-btn:focus-visible {
+  outline: 2px solid #0866ff;
   outline-offset: 3px;
 }
 
-/* Em mobile/tablet: botão WhatsApp ~30% mais pequeno para não ocupar tanto espaço */
+/* Em mobile/tablet: botão Messenger ~30% mais pequeno para não ocupar tanto espaço */
 @media (max-width: 1024px) {
-  .whatsapp-btn {
+  .messenger-btn {
     width: 40px;
     height: 40px;
     bottom: var(--space-md);
     right: var(--space-md);
   }
-  .whatsapp-btn svg {
+  .messenger-btn svg {
     width: 20px;
     height: 20px;
   }
@@ -1002,7 +1135,7 @@
 
 /* Tooltips: ocultar em touch/mobile — sem estado hover real em toque */
 @media (max-width: 1024px) {
-  .whatsapp-btn__tooltip,
+  .messenger-btn__tooltip,
   .navel-dashboard-btn__tooltip {
     display: none;
   }
@@ -1011,13 +1144,13 @@
 /* Landscape mobile/tablet: botões flutuantes mais compactos para não
    sobreposicionar conteúdo quando o viewport é estreito em altura */
 @media (max-width: 900px) and (orientation: landscape) {
-  .whatsapp-btn {
+  .messenger-btn {
     width: 36px;
     height: 36px;
     bottom: var(--space-sm);
     right: var(--space-sm);
   }
-  .whatsapp-btn svg {
+  .messenger-btn svg {
     width: 18px;
     height: 18px;
   }

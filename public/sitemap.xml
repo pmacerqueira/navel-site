@@ -12,6 +12,14 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://navel.pt/campanhas/aeg-natal</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://navel.pt/campanhas/aeg-natal"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://navel.pt/campanhas/aeg-natal"/>
+    <lastmod>2026-11-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://navel.pt/sobre</loc>
     <xhtml:link rel="alternate" hreflang="pt" href="https://navel.pt/sobre"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://navel.pt/sobre?lng=en"/>
@@ -117,7 +125,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://navel.pt/condicoes-gerais?lng=en"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://navel.pt/condicoes-gerais?lng=es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://navel.pt/condicoes-gerais"/>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-06-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

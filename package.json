@@ -9,6 +9,7 @@
     "prebuild": "node scripts/sync-documentos-api-config.mjs && npm run merge-locales",
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs",
+    "sync:instagram": "node scripts/sync-instagram.mjs",
     "preview": "vite preview",
     "optimize-images": "node scripts/optimize-images.js",
     "kill-preview": "node scripts/kill-preview-ports.js",

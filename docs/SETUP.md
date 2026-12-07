@@ -39,7 +39,7 @@ Copiar `.env.example` para `.env` e preencher:
 npm run dev
 ```
 
-URL local: `http://localhost:3000`
+URL local: `http://localhost:3100`
 
 ---
 

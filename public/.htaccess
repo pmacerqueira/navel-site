@@ -41,6 +41,10 @@
   # Usar ^api/ — não ^/api/ — senão a regra não casa e o POST cai no index.html → 405.
   RewriteRule ^api/ - [L]
 
+  # Alias /contactos → página canónica /contacto/ (directório prerender).
+  # Sem este 301, o fallback SPA abaixo entrega o index.html da home (HTTP 200).
+  RewriteRule ^contactos/?$ /contacto/ [R=301,L]
+
   # SPA: pedidos que não são ficheiros/pastas reais → index.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

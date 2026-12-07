@@ -54,6 +54,7 @@ function App() {
           <Route path="/catalogos" element={<Catalogos />} />
           <Route path="/novidades" element={<Navigate to="/catalogos" replace />} />
           <Route path="/contacto" element={<Contacto />} />
+          <Route path="/contactos" element={<Navigate to="/contacto" replace />} />
           <Route path="/privacidade" element={<Privacidade />} />
           <Route path="/rgpd" element={<Rgpd />} />
           <Route path="/condicoes-gerais" element={<CondicoesGerais />} />

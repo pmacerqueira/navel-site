@@ -88,6 +88,34 @@ export default function Privacidade() {
                     <td>{t('privacy.cookieDurationVar')}</td>
                     <td>Google</td>
                   </tr>
+                  <tr>
+                    <td><code>navel-origem</code></td>
+                    <td>sessionStorage</td>
+                    <td>{t('privacy.cookiePurposeOrigin')}</td>
+                    <td>{t('privacy.cookieDurationSession')}</td>
+                    <td>{t('privacy.cookieOwnerNavel')}</td>
+                  </tr>
+                  <tr>
+                    <td><code>navel-faixa-fechada</code></td>
+                    <td>sessionStorage</td>
+                    <td>{t('privacy.cookiePurposeBanner')}</td>
+                    <td>{t('privacy.cookieDurationSession')}</td>
+                    <td>{t('privacy.cookieOwnerNavel')}</td>
+                  </tr>
+                  <tr>
+                    <td><code>_ga</code>, <code>_ga_*</code></td>
+                    <td>{t('privacy.cookieTypeCookie')}</td>
+                    <td>{t('privacy.cookiePurposeStats')}</td>
+                    <td>{t('privacy.cookieDuration2y')}</td>
+                    <td>Google</td>
+                  </tr>
+                  <tr>
+                    <td><code>_fbp</code></td>
+                    <td>{t('privacy.cookieTypeCookie')}</td>
+                    <td>{t('privacy.cookiePurposeAds')}</td>
+                    <td>{t('privacy.cookieDuration3m')}</td>
+                    <td>Meta</td>
+                  </tr>
                 </tbody>
               </table>
             </div>

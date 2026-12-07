@@ -12,6 +12,7 @@ import {
   OG_LOCALE_BY_LANG,
   normalizeLangCode,
 } from '../utils/langUrl'
+import { getCampaign } from '../data/campanhas'
 
 const OG_IMAGE = `${CANONICAL_ORIGIN}/images/og-image.png`
 const LEGAL_NAME = 'José Gonçalves Cerqueira (NAVEL-AÇORES), Lda.'
@@ -47,6 +48,17 @@ const NOINDEX_ROUTES = new Set([
   '/aguardar-aprovacao',
 ])
 
+function campaignConfig(path) {
+  const m = path.match(/^\/campanhas\/([^/]+)$/)
+  const c = m && getCampaign(m[1])
+  if (!c) return null
+  return {
+    title: `${c.titulo} — ${c.prazo}`,
+    description: c.oferta ? `${c.oferta}. ${c.lead}` : c.lead,
+    image: { url: `${CANONICAL_ORIGIN}${c.capa}`, width: 1080, height: 1080, alt: c.titulo },
+  }
+}
+
 function breadcrumbJsonLd(pathname, config, t, lang) {
   if (!config || config.titleMode === 'home' || !config.titleKey) return null
   const n = normalizeLangCode(lang)
@@ -73,18 +85,26 @@ function breadcrumbJsonLd(pathname, config, t, lang) {
 export default function PageTitle() {
   const { pathname } = useLocation()
   const { t, i18n } = useTranslation()
-  const path = pathname || '/'
-  const config = ROUTE_CONFIG[path]
+  const path = (pathname || '/').replace(/(.)\/+$/, '$1')
+  const config = ROUTE_CONFIG[path] || campaignConfig(path)
   const isNoIndex = NOINDEX_ROUTES.has(path)
   const lang = normalizeLangCode(i18n.language)
 
   const fullTitle = config
     ? config.titleMode === 'home'
       ? HOME_TITLE
-      : `${t(config.titleKey)}${TITLE_SUFFIX}`
+      : `${config.title || t(config.titleKey)}${TITLE_SUFFIX}`
     : `${t('notFound.title')}${TITLE_SUFFIX}`
 
-  const description = config ? t(config.descriptionKey) : t('seo.notFoundDescription')
+  const description = config
+    ? config.description || t(config.descriptionKey)
+    : t('seo.notFoundDescription')
+  const ogImage = config?.image || {
+    url: OG_IMAGE,
+    width: 1200,
+    height: 630,
+    alt: `${LEGAL_NAME} | Máquinas, ferramentas e equipamentos industriais | Ponta Delgada, Açores`,
+  }
   const robotsContent = isNoIndex ? 'noindex, nofollow' : 'index, follow'
   const canonical = absoluteUrlForLang(path, lang)
 
@@ -122,18 +142,15 @@ export default function PageTitle() {
       ))}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={OG_IMAGE} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta
-        property="og:image:alt"
-        content={`${LEGAL_NAME} | Máquinas, ferramentas e equipamentos industriais | Ponta Delgada, Açores`}
-      />
+      <meta property="og:image" content={ogImage.url} />
+      <meta property="og:image:width" content={String(ogImage.width)} />
+      <meta property="og:image:height" content={String(ogImage.height)} />
+      <meta property="og:image:alt" content={ogImage.alt} />
       <meta property="og:site_name" content={LEGAL_NAME} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={OG_IMAGE} />
+      <meta name="twitter:image" content={ogImage.url} />
       <meta
         name="twitter:image:alt"
         content={`${LEGAL_NAME} | Máquinas, ferramentas e equipamentos industriais | Ponta Delgada`}

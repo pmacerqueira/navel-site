@@ -21,7 +21,7 @@ export default function HeroAnimation() {
     <div className="hero-animation" aria-hidden="true">
       <div className="hero-animation__track">
         {HERO_SLIDES.map((slide, i) => {
-          const alt = t(slide.altKey)
+          const alt = slide.altText || t(slide.altKey)
           const isBrochure = slide.imgLayout === 'brochure'
           const hasBg = !!slide.backgroundImage
           const slideContent = (

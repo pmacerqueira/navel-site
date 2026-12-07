@@ -1,5 +1,25 @@
 # Changelog — navel-site
 
+## Redes sociais, campanhas e medição — 2026-11-11
+
+Tudo publicado em www.navel.pt (deploy `deploy:site` com a edição 02 das CGVS posta de parte); **não commitado**. Detalhe em `docs/REDES-SOCIAIS-E-MEDICAO.md`.
+
+- **Campanha «Especial Natal AEG»** em `/campanhas/aeg-natal` (26 artigos com preço com IVA, até 31/12/2026): `src/data/campanhas.js`, `src/data/campanhas/aeg-natal.json`, `src/pages/Campanha.jsx`, `ShareButtons`, faixa `CampaignBanner` em todas as páginas, primeiro slide do carrossel.
+- **Campanhas expiradas saem sozinhas** (`validUntil` + `stillValid` em `src/data/brands.js`).
+- **Instagram na Home** (`npm run sync:instagram`, `src/data/instagram.json`, lista `EXCLUIR`).
+- **Newsletter** em Supabase (`newsletter_subscribers`, `docs/supabase-newsletter.sql`) com lista em `/admin`.
+- **Medição:** `src/utils/analytics.js` + `src/components/Analytics.jsx`; Meta Pixel `1445691674402493` activo (`VITE_META_PIXEL_ID`), só com consentimento; GA4 `G-J8XVFXYWLE` activo desde 12/11 (`VITE_GA4_ID`), também só com consentimento. Aviso de cookies com Recusar/Aceitar; política de privacidade (PT/EN/ES) actualizada com `_fbp`, `_ga`, `navel-origem`, `navel-faixa-fechada`.
+- **Origem da visita** (UTM/fbclid/referrer) anexada ao pedido de orçamento.
+- **`public/.htaccess`:** CSP passa a autorizar Facebook e Google (enviado com autorização do Pedro).
+- **Botão flutuante Messenger** (`m.me/navel.acores`) substitui o WhatsApp 962 086 712; `WhatsAppButton.jsx` removido; textos `messenger.*` em PT/EN/ES.
+- **Catálogos 2026:** Beta, Bolas Soluções 26/27, Milwaukee, Telwin Automotive, FACOM 2026 (alojado, 21 MB); corrigidos títulos Beta que mostravam a chave i18n.
+- **Prerender:** espera por `h1` (a faixa enganava a espera e a página de Catálogos saiu vazia num envio); remove `og:`/`twitter:` estáticos duplicados.
+- **Ferramentas:** `scripts/audit-live.mjs` (auditoria ao vivo, 13 rotas × 2 ecrãs) e `scripts/cgvs-swap.cjs` (deploy sem CGVS 02).
+- **Telefone da oficina:** 296 205 290 → 296 205 293 na resposta «apoio técnico» (PT/EN/ES), confirmado pelo Pedro.
+- **Sitemap (12/11):** `cgvs-swap.cjs` passou a trocar só o `<lastmod>` de `condicoes-gerais`; o `sitemap.xml` publicado já inclui `/campanhas/aeg-natal`.
+
+---
+
 ## Supabase keep-alive INVOKER + revisão Bugbot + limpeza docs — 2026-06-12
 
 ### Supabase (aplicado em produção)

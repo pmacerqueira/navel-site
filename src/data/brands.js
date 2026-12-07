@@ -23,6 +23,7 @@ const MANUFACTURER_DOMAINS = [
   'beta-tools.com',
   'aeg-powertools.eu',
   'kingtony.com',
+  'kingtony.eu',
   'mykingtony.com',
   'telwin.com',
   'kaeser.com',
@@ -74,9 +75,10 @@ const BRAND_DEFINITIONS = {
     downloadUrl: 'https://pt.milwaukeetool.eu/downloads/',
     brochure: {
       brandKey: 'news.brandMilwaukee',
-      titleKey: 'news.brochureMilwaukeeHDNQ1',
-      imageSrc: '/images/campaigns/slide-milwaukee_HDN_Q1.jpg',
+      titleKey: 'news.brochureMilwaukeeHDN2026H2',
+      imageSrc: '/images/campaigns/slide-milwaukee-hd-news-jun-dez-2026.jpg',
       brandColor: '#b90211',
+      catalogPdf: 'milwaukee/hd-news-junho-dezembro-2026.pdf',
     },
   },
   beta: {
@@ -110,7 +112,7 @@ const BRAND_DEFINITIONS = {
     name: 'King Tony',
     logo: '/images/brands/kingtony-logo.png',
     url: 'https://www.kingtony.com/',
-    downloadUrl: 'https://extranet.mykingtony.com/Shared/Offers/2025-KT-40th_and_NEWS/2025-KT-40th_AND_NEW-EN-euros.pdf',
+    downloadUrl: 'https://catalog.kingtony.eu/pt/nouveaux-produits',
     brochure: {
       brandKey: 'news.brandKingTony',
       titleKey: 'news.brochureKingTony1',
@@ -276,11 +278,32 @@ export const FOOTER_BRANDS = BRANDS.map((b) => ({
 }))
 
 /** Catálogos Milwaukee adicionais (PDFs alojados localmente) */
+export const MILWAUKEE_HD_NEWS_PDF = '/catalogos/milwaukee/hd-news-junho-dezembro-2026.pdf'
+
+/** PDFs oficiais em pt.milwaukeetool.eu/downloads/ */
+const MILWAUKEE_PT_S3 = 'https://s3.eu-west-2.amazonaws.com/milwaukee-portugal'
+
 const MILWAUKEE_CATALOG_ITEMS = [
-  { titleKey: 'catalogs.milwaukeePromo2026', catalogPdf: 'milwaukee/catalogo-promocoes-2026.pdf' },
-  { titleKey: 'catalogs.milwaukeeAcessorios2026', catalogPdf: 'milwaukee/catalogo-acessorios-2026.pdf' },
-  { titleKey: 'catalogs.milwaukeeFerramentaManual2025', catalogPdf: 'milwaukee/catalogo-ferramenta-manual-armazenamento-2025.pdf' },
-  { titleKey: 'catalogs.milwaukeeEpis2025', catalogPdf: 'milwaukee/catalogo-epis-2025.pdf' },
+  {
+    titleKey: 'catalogs.milwaukeeFerramentasEletricas2026',
+    url: `${MILWAUKEE_PT_S3}/Cat%C3%A1logo%20de%20ferramentas%20el%C3%A9ctricas%202026.pdf`,
+    imageSrc: '/images/campaigns/milwaukee-ferramentas-eletricas-2026.jpg',
+  },
+  {
+    titleKey: 'catalogs.milwaukeeAcessorios2026',
+    catalogPdf: 'milwaukee/catalogo-acessorios-2026.pdf',
+    imageSrc: '/images/campaigns/milwaukee-acessorios-2026.jpg',
+  },
+  {
+    titleKey: 'catalogs.milwaukeeFerramentaManual2026',
+    url: `${MILWAUKEE_PT_S3}/Milwaukee%20Cat%C3%A1logo%20Ferramenta%20manual%20e%20Armazenamento%202026_Portugal.pdf`,
+    imageSrc: '/images/campaigns/milwaukee-ferramenta-manual-2026.jpg',
+  },
+  {
+    titleKey: 'catalogs.milwaukeeEpis2026',
+    url: `${MILWAUKEE_PT_S3}/Milw_PPE_Catalogue_2026_PORTUGAL.pdf`,
+    imageSrc: '/images/campaigns/milwaukee-epi-2026.jpg',
+  },
 ]
 
 const MILWAUKEE_BRAND = {
@@ -291,34 +314,42 @@ const MILWAUKEE_BRAND = {
 }
 
 /**
- * Catálogos Beta via Bolas (banner 165): block2 = tabela; block3 + file271 = Action; block4 + file224 = Worker.
- * C45/RSC50: PDF local + thumbnail em public/.
+ * PDFs na Bolas (bolas.pt/pt/folhetos_987.html e catalogos_295.html). A Bolas muda o número do ficheiro
+ * a cada edição: confirmar os links quando sai uma edição nova.
+ * Capas novas em public/images/campaigns/ (images/catalogos/ só sobe com --with-catalogos).
  */
-/** PDFs Bolas; capas em public/images/catalogos/beta/ (script download-beta-thumbnails.js) */
-export const BOLAS_BETA_TABELA_2026_PDF =
-  'https://www.bolas.pt/downloads/file275_pt.pdf?cbid=165&cbida=2'
-export const BOLAS_BETA_ACTION_2026_PDF =
-  'https://www.bolas.pt/downloads/file271_pt.pdf?cbid=165&cbida=3'
-export const BOLAS_BETA_WORKER_2026_PDF =
-  'https://www.bolas.pt/downloads/file224_pt.pdf?eidb=141&eidbp=200&cbid=165&cbida=4'
+export const BOLAS_BETA_TABELA_2026_PDF = 'https://www.bolas.pt/downloads/file275_pt.pdf'
+export const BOLAS_BETA_ACTION_2026_PDF = 'https://www.bolas.pt/downloads/file271_pt.pdf'
+export const BOLAS_BETA_WORKER_2026_PDF = 'https://www.bolas.pt/downloads/file303_pt.pdf'
+export const BOLAS_BETA_C45PRO_2026_PDF = 'https://www.bolas.pt/downloads/file304_pt.pdf'
+export const BOLAS_SOLUCOES_INDUSTRIA_2627_PDF = 'https://www.bolas.pt/downloads/file333_pt.pdf'
+export const BOLAS_TELWIN_AUTOMOTIVE_PDF = 'https://www.bolas.pt/downloads/file331_pt.pdf'
 
 const BETA_CATALOG_ITEMS = [
   {
-    titleKey: 'catalogs.betaTabelaPrecos2026',
-    url: BOLAS_BETA_TABELA_2026_PDF,
-    imageSrc: '/images/catalogos/beta/beta-tabela-precos-2026.jpg',
-  },
-  {
     titleKey: 'catalogs.betaAction2026',
     url: BOLAS_BETA_ACTION_2026_PDF,
-    imageSrc: '/images/catalogos/beta/beta-action-2026.jpg',
+    imageSrc: '/images/campaigns/beta-action-2026-27.jpg',
+    validUntil: '2027-02-28',
   },
   {
     titleKey: 'catalogs.betaWorker2026',
     url: BOLAS_BETA_WORKER_2026_PDF,
-    imageSrc: '/images/catalogos/beta/beta-worker-2026.jpg',
+    imageSrc: '/images/campaigns/beta-worker-2026-27.jpg',
+    validUntil: '2027-02-28',
   },
-  { titleKey: 'catalogs.betaC45Pro20', catalogPdf: 'beta/catalogo-c45pro-2-0.pdf', imageSrc: '/images/catalogos/beta/catalogo-c45pro-2-0.webp' },
+  {
+    titleKey: 'catalogs.betaC45Pro2026',
+    url: BOLAS_BETA_C45PRO_2026_PDF,
+    imageSrc: '/images/campaigns/beta-c45pro-2026-27.jpg',
+    validUntil: '2027-02-28',
+  },
+  {
+    titleKey: 'catalogs.betaTabelaPrecos2026',
+    url: BOLAS_BETA_TABELA_2026_PDF,
+    imageSrc: '/images/catalogos/beta/beta-tabela-precos-2026.jpg',
+    validUntil: '2027-02-28',
+  },
   { titleKey: 'catalogs.betaRSC5020', catalogPdf: 'beta/catalogo-rsc50-2-0.pdf', imageSrc: '/images/catalogos/beta/catalogo-rsc50-2-0.webp' },
 ]
 
@@ -331,7 +362,7 @@ const BETA_BRAND = {
 
 /** Catálogos Facom (PDFs alojados localmente; thumbnails em public/images/catalogos/facom/) */
 const FACOM_CATALOG_ITEMS = [
-  { titleKey: 'catalogs.facom2025', catalogPdf: 'facom/catalogo-facom-2025.pdf', imageSrc: '/images/catalogos/facom/catalogo-facom-2025.webp' },
+  { titleKey: 'catalogs.facom2026', catalogPdf: 'facom/catalogo-facom-2026.pdf', imageSrc: '/images/campaigns/facom-2026.jpg' },
   { titleKey: 'catalogs.facomJetline', catalogPdf: 'facom/catalogo-jetline-2023.pdf', imageSrc: '/images/catalogos/facom/catalogo-jetline.webp' },
   { titleKey: 'catalogs.facomRollWorkshop', catalogPdf: 'facom/catalogo-roll-workshop-system.pdf', imageSrc: '/images/catalogos/facom/catalogo-roll-workshop.webp' },
   { titleKey: 'catalogs.facomNovidades', catalogPdf: 'facom/catalogo-facom-novidades.pdf', imageSrc: '/images/catalogos/facom/catalogo-facom-novidades.webp' },
@@ -378,11 +409,11 @@ const brochuresFromBrands = BRANDS.filter((b) => b.brochure && b.id !== 'beta')
 const milwaukeeExtraItems = MILWAUKEE_CATALOG_ITEMS.map((item) => ({
   brandKey: MILWAUKEE_BRAND.brandKey,
   titleKey: item.titleKey,
-  src: MILWAUKEE_BRAND.fallbackLogo,
+  src: item.imageSrc || MILWAUKEE_BRAND.fallbackLogo,
   fallbackLogo: MILWAUKEE_BRAND.fallbackLogo,
   fallbackBrand: MILWAUKEE_BRAND.fallbackBrand,
   brandColor: MILWAUKEE_BRAND.brandColor,
-  url: `/catalogos/${item.catalogPdf}`,
+  url: item.url ?? `/catalogos/${item.catalogPdf}`,
 }))
 
 const betaExtraItems = BETA_CATALOG_ITEMS.map((item) => ({
@@ -393,6 +424,7 @@ const betaExtraItems = BETA_CATALOG_ITEMS.map((item) => ({
   fallbackBrand: BETA_BRAND.fallbackBrand,
   brandColor: BETA_BRAND.brandColor,
   url: item.url ?? `/catalogos/${item.catalogPdf}`,
+  validUntil: item.validUntil,
 }))
 
 const facomExtraItems = FACOM_CATALOG_ITEMS.map((item) => ({
@@ -415,7 +447,34 @@ const xtoolsCatalogItems = XTOOLS_CATALOG_ITEMS.map((item) => ({
   url: item.url,
 }))
 
-const allBrochures = [...brochuresFromBrands, ...milwaukeeExtraItems, ...betaExtraItems, ...facomExtraItems, ...xtoolsCatalogItems]
+const bolasCampaignItems = [
+  {
+    brandKey: 'home.campaignSolucoesBrand',
+    titleKey: 'home.campaignSolucoesTitle',
+    src: '/images/campaigns/solucoes-industria-2026-27.jpg',
+    fallbackBrand: 'Bolas',
+    brandColor: '#ed6b21',
+    url: BOLAS_SOLUCOES_INDUSTRIA_2627_PDF,
+  },
+  {
+    brandKey: 'news.brandTelwin',
+    titleKey: 'home.campaignTelwinAutoTitle',
+    src: '/images/campaigns/telwin-automotive-2027.jpg',
+    fallbackLogo: '/images/brands/telwin.webp',
+    fallbackBrand: 'Telwin',
+    brandColor: '#e30613',
+    url: BOLAS_TELWIN_AUTOMOTIVE_PDF,
+    validUntil: '2027-01-31',
+  },
+]
+
+/** Esconde automaticamente itens com `validUntil` (AAAA-MM-DD) já passado. */
+export function stillValid(item, now = new Date()) {
+  return !item.validUntil || now <= new Date(`${item.validUntil}T23:59:59`)
+}
+
+const allBrochures = [...brochuresFromBrands, ...milwaukeeExtraItems, ...betaExtraItems, ...facomExtraItems, ...xtoolsCatalogItems, ...bolasCampaignItems]
+  .filter((b) => stillValid(b))
 
 function brochureSortOrder (a, b) {
   const nameA = a.fallbackBrand || ''

@@ -2,7 +2,7 @@
  * Pós-build: HTML estático por rota pública (PT, sem ?lng) para melhor rastreio.
  * Usa vite preview + Puppeteer. Requer: npm install (devDependency puppeteer).
  */
-import { mkdirSync, writeFileSync, existsSync } from 'fs'
+import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'fs'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import { spawn } from 'child_process'
@@ -25,7 +25,18 @@ const ROUTES = [
   '/privacidade',
   '/rgpd',
   '/condicoes-gerais',
+  ...publishedCampaignRoutes(),
 ]
+
+/** /campanhas/<slug> das campanhas com `published: true` em src/data/campanhas.js */
+function publishedCampaignRoutes() {
+  const src = readFileSync(join(root, 'src', 'data', 'campanhas.js'), 'utf8')
+  const routes = []
+  for (const m of src.matchAll(/slug:\s*'([^']+)',\s*published:\s*true/g)) {
+    routes.push(`/campanhas/${m[1]}`)
+  }
+  return routes
+}
 
 if (!existsSync(dist)) {
   console.error('[prerender] dist/ não existe. Corra vite build primeiro.')
@@ -90,10 +101,27 @@ try {
     await page.waitForFunction(
       () => {
         const m = document.querySelector('main#main-content')
-        return m && m.innerText && m.innerText.trim().length > 40
+        if (!m) return false
+        /* A faixa de campanha e as migalhas aparecem antes da página (lazy) carregar. */
+        const page = m.cloneNode(true)
+        page.querySelectorAll('.campaign-banner, .breadcrumbs').forEach((el) => el.remove())
+        return page.textContent.trim().length > 40
       },
       { timeout: 90000 },
     )
+    /* O Facebook lê o HTML sem JavaScript: retirar as meta OG/Twitter genéricas
+       do index.html quando a página definiu as suas (react-helmet, data-rh). */
+    await page.evaluate(() => {
+      const key = (el) => el.getAttribute('property') || el.getAttribute('name')
+      const managed = new Set(
+        [...document.head.querySelectorAll('meta[data-rh]')].map(key).filter(Boolean),
+      )
+      document.head
+        .querySelectorAll('meta[property^="og:"]:not([data-rh]), meta[name^="twitter:"]:not([data-rh])')
+        .forEach((el) => {
+          if (managed.has(key(el))) el.remove()
+        })
+    })
     const html = await page.content()
     if (route === '/') {
       writeFileSync(join(dist, 'index.html'), html)

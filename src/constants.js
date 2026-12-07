@@ -5,7 +5,11 @@
 import {
   BOLAS_BETA_ACTION_2026_PDF,
   BOLAS_BETA_WORKER_2026_PDF,
+  BOLAS_SOLUCOES_INDUSTRIA_2627_PDF,
+  MILWAUKEE_HD_NEWS_PDF,
+  stillValid,
 } from './data/brands'
+import { activeCampaigns } from './data/campanhas'
 
 /** Dashboard de manutenções AT_Manut (app em www.navel.pt/manut/) */
 export const MANUT_DASHBOARD_URL = 'https://navel.pt/manut/'
@@ -29,6 +33,7 @@ export {
   BOLAS_BETA_TABELA_2026_PDF,
   BOLAS_BETA_ACTION_2026_PDF,
   BOLAS_BETA_WORKER_2026_PDF,
+  stillValid,
 } from './data/brands'
 
 /** Informação legal da empresa */
@@ -44,6 +49,16 @@ export const EMAIL_OFICINA = 'oficina@navel.pt'
 /** WhatsApp — número principal */
 export const WHATSAPP_PHONE = '351962086712'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE}`
+/** Messenger da página do Facebook — botão flutuante do site */
+export const MESSENGER_URL = 'https://m.me/navel.acores'
+
+/** Redes sociais — também em index.html (JSON-LD «sameAs») */
+export const FACEBOOK_URL = 'https://www.facebook.com/navel.acores'
+export const INSTAGRAM_URL = 'https://www.instagram.com/navel.acores/'
+export const SOCIAL_LINKS = [
+  { id: 'facebook', label: 'Facebook', href: FACEBOOK_URL },
+  { id: 'instagram', label: 'Instagram', handle: '@navel.acores', href: INSTAGRAM_URL },
+]
 
 /**
  * tawk.to live chat — preencher após criar conta em https://www.tawk.to
@@ -56,9 +71,9 @@ export const TAWK_WIDGET_ID = import.meta.env.VITE_TAWK_WIDGET_ID || ''
 /** Coordenadas GPS para Maps / Street View */
 export const CONTACT_LOCATIONS = [
   {
-    lat: 37.778019,
-    lng: -25.589581,
-    mapsUrl: 'https://www.google.com/maps?q=37.778019,-25.589581',
+    lat: 37.7799461,
+    lng: -25.6026238,
+    mapsUrl: 'https://maps.google.com/?cid=18341995264346167461',
   },
   {
     lat: 37.734603,
@@ -116,7 +131,7 @@ export const LANGUAGES = [
 ]
 
 /** Campanhas em destaque na Home (Milwaukee + campanhas custom) */
-export const HOME_CAMPAIGNS = [
+const ALL_HOME_CAMPAIGNS = [
   {
     brandKey: 'home.campaignIstobalBrand',
     titleKey: 'home.campaignIstobalTitle',
@@ -127,35 +142,37 @@ export const HOME_CAMPAIGNS = [
   },
   {
     brandKey: 'news.brandMilwaukee',
-    titleKey: 'news.brochureMilwaukeeHDNQ1',
-    src: '/images/campaigns/slide-milwaukee_HDN_Q1.jpg',
+    titleKey: 'news.brochureMilwaukeeHDN2026H2',
+    src: '/images/campaigns/slide-milwaukee-hd-news-jun-dez-2026.jpg',
     brandColor: '#b90211',
-    url: MILWAUKEE_DOWNLOADS_URL,
-    urgencyKey: 'home.campaignUrgencyLimited',
-  },
-  {
-    brandKey: 'home.campaignSolucoesBrand',
-    titleKey: 'home.campaignSolucoesTitle',
-    src: '/images/campaigns/solucoes-industria-2025-26.png',
-    brandColor: '#ed6b21',
-    url: '/catalogos/campanhas/solucoes-industria-2025-26.pdf',
+    url: MILWAUKEE_HD_NEWS_PDF,
     urgencyKey: 'home.campaignUrgencyValid2026',
   },
   {
     brandKey: 'news.brandBeta',
     titleKey: 'home.campaignBetaActionTitle',
-    src: '/images/catalogos/beta/beta-action-2026.jpg',
+    src: '/images/campaigns/beta-action-2026-27.jpg',
     brandColor: '#ed6b21',
     url: BOLAS_BETA_ACTION_2026_PDF,
-    urgencyKey: 'home.campaignUrgencyFebEnd',
+    urgencyKey: 'home.campaignUrgencyFeb2027',
+    validUntil: '2027-02-28',
   },
   {
     brandKey: 'news.brandBeta',
     titleKey: 'home.campaignBetaWorkerTitle',
-    src: '/images/catalogos/beta/beta-worker-2026.jpg',
+    src: '/images/campaigns/beta-worker-2026-27.jpg',
     brandColor: '#ed6b21',
     url: BOLAS_BETA_WORKER_2026_PDF,
-    urgencyKey: 'home.campaignUrgencyBetaWorker',
+    urgencyKey: 'home.campaignUrgencyFeb2027',
+    validUntil: '2027-02-28',
+  },
+  {
+    brandKey: 'home.campaignSolucoesBrand',
+    titleKey: 'home.campaignSolucoesTitle',
+    src: '/images/campaigns/solucoes-industria-2026-27.jpg',
+    brandColor: '#ed6b21',
+    url: BOLAS_SOLUCOES_INDUSTRIA_2627_PDF,
+    urgencyKey: 'home.campaignUrgencyEdition2627',
   },
   {
     brandKey: 'news.brandTelwin',
@@ -164,14 +181,7 @@ export const HOME_CAMPAIGNS = [
     brandColor: '#e30613',
     url: '/catalogos/telwin/magazine-telwin-2026.pdf',
     urgencyKey: 'home.campaignUrgencyValid2026',
-  },
-  {
-    brandKey: 'home.campaignPromoBrand',
-    titleKey: 'home.campaignPromoFebTitle',
-    src: '/images/campaigns/promo-fevereiro-2026.png',
-    brandColor: '#e30613',
-    url: '/catalogos/campanhas/promo-fevereiro-2026.pdf',
-    urgencyKey: 'home.campaignUrgencyFeb',
+    validUntil: '2026-12-31',
   },
   {
     brandKey: 'home.xtoolsBrandUnicraft',
@@ -203,8 +213,21 @@ export const HOME_CAMPAIGNS = [
   },
 ]
 
+/** Campanhas com página própria (/campanhas/…) aparecem primeiro. */
+export const HOME_CAMPAIGNS = [
+  ...activeCampaigns().map((c) => ({
+    brandText: c.marca,
+    titleText: c.titulo,
+    urgencyText: c.prazo,
+    src: c.capa,
+    url: `/campanhas/${c.slug}`,
+    internal: true,
+  })),
+  ...ALL_HOME_CAMPAIGNS.filter((c) => stillValid(c)),
+]
+
 /** Slides do carrossel da Home: 3 logos + campanhas atuais */
-export const HERO_SLIDES = [
+const ALL_HERO_SLIDES = [
   { src: '/images/brands/milwaukee-logo.png', altKey: 'hero.slideMilwaukee', href: MILWAUKEE_URL },
   {
     src: '/images/brands/istobal.png',
@@ -213,14 +236,23 @@ export const HERO_SLIDES = [
   },
   { src: '/images/brands/beta.png', altKey: 'hero.slideBeta', href: BETA_URL, backgroundImage: '/images/beta-bg.png' },
   { src: '/images/brands/kaeser.png', altKey: 'hero.slideKaeser', href: KAESER_URL, backgroundImage: '/images/kaeser-bg.png' },
-  { src: '/images/campaigns/slide-milwaukee_HDN_Q1.jpg', altKey: 'news.brochureMilwaukeeHDNQ1', href: MILWAUKEE_DOWNLOADS_URL },
-  { src: '/images/campaigns/solucoes-industria-2025-26.png', altKey: 'home.campaignSolucoesTitle', href: '/catalogos/campanhas/solucoes-industria-2025-26.pdf' },
-  { src: '/images/catalogos/beta/beta-action-2026.jpg', altKey: 'home.campaignBetaActionTitle', href: BOLAS_BETA_ACTION_2026_PDF },
-  { src: '/images/catalogos/beta/beta-worker-2026.jpg', altKey: 'home.campaignBetaWorkerTitle', href: BOLAS_BETA_WORKER_2026_PDF },
-  { src: '/images/campaigns/magazine-telwin-2026.png', altKey: 'home.campaignTelwinMagazineTitle', href: '/catalogos/telwin/magazine-telwin-2026.pdf' },
-  { src: '/images/campaigns/promo-fevereiro-2026.png', altKey: 'home.campaignPromoFebTitle', href: '/catalogos/campanhas/promo-fevereiro-2026.pdf' },
+  { src: '/images/campaigns/slide-milwaukee-hd-news-jun-dez-2026.jpg', altKey: 'news.brochureMilwaukeeHDN2026H2', href: MILWAUKEE_HD_NEWS_PDF },
+  { src: '/images/campaigns/beta-action-2026-27.jpg', altKey: 'home.campaignBetaActionTitle', href: BOLAS_BETA_ACTION_2026_PDF, validUntil: '2027-02-28' },
+  { src: '/images/campaigns/beta-worker-2026-27.jpg', altKey: 'home.campaignBetaWorkerTitle', href: BOLAS_BETA_WORKER_2026_PDF, validUntil: '2027-02-28' },
+  { src: '/images/campaigns/solucoes-industria-2026-27.jpg', altKey: 'home.campaignSolucoesTitle', href: BOLAS_SOLUCOES_INDUSTRIA_2627_PDF },
+  { src: '/images/campaigns/magazine-telwin-2026.png', altKey: 'home.campaignTelwinMagazineTitle', href: '/catalogos/telwin/magazine-telwin-2026.pdf', validUntil: '2026-12-31' },
   { src: '/images/catalogos/xtools-folhetos/iluminacao-unicraft.jpg', altKey: 'home.xtoolsFolhetoIluminacaoUnicraft', href: `${XTOOLS_BASE}/pdf_pt_22.pdf` },
   { src: '/images/catalogos/xtools-folhetos/folheto-aircraft.jpg', altKey: 'home.xtoolsFolhetoGeralAircraft', href: `${XTOOLS_BASE}/pdf_pt_19.pdf` },
   { src: '/images/catalogos/xtools-folhetos/folheto-optimum.png', altKey: 'home.xtoolsFolhetoGeralOptimum', href: `${XTOOLS_BASE}/pdf_pt_20.pdf` },
   { src: '/images/catalogos/xtools-folhetos/folheto-metallkraft.png', altKey: 'home.xtoolsFolhetoGeralMetallkraft', href: `${XTOOLS_BASE}/pdf_pt_21.pdf` },
+]
+
+export const HERO_SLIDES = [
+  ...activeCampaigns().map((c) => ({
+    src: c.capa,
+    altText: c.titulo,
+    internalPath: `/campanhas/${c.slug}`,
+    imgLayout: 'brochure',
+  })),
+  ...ALL_HERO_SLIDES.filter((s) => stillValid(s)),
 ]

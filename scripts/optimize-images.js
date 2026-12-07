@@ -26,7 +26,7 @@ const MAX_WIDTH = {
   'magazine-telwin-2026.png': 800,
   'promo-fevereiro-2026.png': 800,
   'solucoes-industria-2025-26.png': 800,
-  'slide-milwaukee_HDN_Q1.jpg': 800,
+  'slide-milwaukee-hd-news-jun-dez-2026.jpg': 800,
   default: 800,
 }
 

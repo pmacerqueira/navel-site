@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { EMAIL_COMERCIAL, EMAIL_OFICINA, CONTACT_LOCATIONS } from '../constants'
+import SocialLinks from '../components/SocialLinks'
+import { getOrigin, trackEvent } from '../utils/analytics'
 
 const FAQ_ITEMS = [
   { q: 'contact.faq1Q', a: 'contact.faq1A' },
@@ -21,7 +23,12 @@ export default function Contacto() {
   const [errorType, setErrorType] = useState(null) // 'limit' | null
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
-    if (params.get('sent') === '1') setFeedback('success')
+    const assunto = params.get('assunto')
+    if (assunto) setForm((f) => ({ ...f, subject: f.subject || assunto.slice(0, 150) }))
+    if (params.get('sent') === '1') {
+      setFeedback('success')
+      trackEvent('lead', { step: 'enviado' })
+    }
     else if (params.get('error')) {
       setFeedback('error')
       const err = params.get('error')
@@ -37,6 +44,11 @@ export default function Contacto() {
     if (submitting) return
     setSubmitting(true)
     const formEl = e.target
+    const origem = getOrigin()
+    if (origem && !formEl.message.value.includes('Origem da visita:')) {
+      formEl.message.value = `${formEl.message.value}\n\n---\nOrigem da visita: ${origem}`
+    }
+    trackEvent('lead', { step: 'formulario', subject: form.subject.slice(0, 80) })
     formEl.submit()
   }
 
@@ -159,7 +171,7 @@ export default function Contacto() {
                 {t('contact.postal1')}
               </address>
               <p>
-                <strong>{t('contact.phones')}:</strong> 296 630 120 / 1 / 2 / 3
+                <strong>{t('contact.phone')}:</strong> <a href="tel:+351296630123">296 630 123</a>
               </p>
               <p className="contact-card__hours text-muted">
                 <strong>{t('contact.hoursLabel')}:</strong> {t('contact.hours')}
@@ -168,7 +180,7 @@ export default function Contacto() {
                 <a href={CONTACT_LOCATIONS[0].mapsUrl} target="_blank" rel="noopener noreferrer" className="contact-card__map-link" aria-label={`${t('contact.openInMaps')} — ${t('contact.location1')} (${t('a11y.opensNewWindow')})`}>
                   {t('contact.openInMaps')}
                 </a>
-                <span className="contact-card__coords text-muted">37.778019, -25.589581</span>
+                <span className="contact-card__coords text-muted">{CONTACT_LOCATIONS[0].lat}, {CONTACT_LOCATIONS[0].lng}</span>
               </p>
               <a href={`mailto:${EMAIL_COMERCIAL}`} className="contact-card__email">{EMAIL_COMERCIAL}</a>
             </div>
@@ -180,7 +192,7 @@ export default function Contacto() {
                 {t('contact.postal2')}
               </address>
               <p>
-                <strong>{t('contact.phones')}:</strong> 296 205 290 / 1 / 2 / 3
+                <strong>{t('contact.phone')}:</strong> <a href="tel:+351296205293">296 205 293</a>
               </p>
               <p className="contact-card__hours text-muted">
                 <strong>{t('contact.hoursLabel')}:</strong> {t('contact.hours')}
@@ -193,6 +205,12 @@ export default function Contacto() {
               </p>
               <a href={`mailto:${EMAIL_OFICINA}`} className="contact-card__email">{EMAIL_OFICINA}</a>
             </div>
+          </div>
+
+          <div className="contact-social">
+            <h2 className="contact-social__title">{t('contact.socialTitle')}</h2>
+            <p className="text-muted">{t('contact.socialLead')}</p>
+            <SocialLinks showLabels />
           </div>
 
           <div className="contact-cta">

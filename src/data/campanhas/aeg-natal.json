@@ -1,0 +1,230 @@
+{
+  "grupos": [
+    {
+      "titulo": "Rebarbadora oferecida com qualquer martelo SDS-Max",
+      "kicker": "MARTELOS SDS-MAX",
+      "itens": [
+        {
+          "modelo": "SMRH9K",
+          "descricao": "Combinado · 1500 W · 13 J",
+          "preco": "800,40 €",
+          "novidade": true,
+          "imagem": "/images/campanhas/aeg-natal/03.webp"
+        },
+        {
+          "modelo": "SMRH12K",
+          "descricao": "Combinado · 1700 W · 19 J",
+          "preco": "932,64 €",
+          "novidade": true,
+          "imagem": "/images/campanhas/aeg-natal/04.webp"
+        },
+        {
+          "modelo": "KH 5G",
+          "descricao": "Combinado · 1100 W · 7,5 J",
+          "preco": "466,32 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/02.webp"
+        },
+        {
+          "modelo": "MH 7E",
+          "descricao": "Demolidor · 1500 W · 10,5 J",
+          "preco": "626,40 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/05.webp"
+        },
+        {
+          "modelo": "PM10E",
+          "descricao": "Demolidor · 1600 W · 20 J",
+          "preco": "626,40 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/01.webp"
+        }
+      ]
+    },
+    {
+      "titulo": "Dois kits 18V para entrar no sistema de baterias AEG",
+      "kicker": "NOVIDADES PRO18V",
+      "itens": [
+        {
+          "modelo": "FR 18-AS-2SC",
+          "descricao": "Berbequim com percussão + cortadora multimateriais 76 mm",
+          "preco": "286,75 €",
+          "novidade": true,
+          "imagem": "/images/campanhas/aeg-natal/30.webp"
+        },
+        {
+          "modelo": "CK18-AR-2BX-X02B",
+          "descricao": "Berbequim com percussão + multiferramenta oscilante",
+          "preco": "267,26 €",
+          "novidade": true,
+          "imagem": "/images/campanhas/aeg-natal/31.webp"
+        }
+      ]
+    },
+    {
+      "titulo": "Três máquinas ou uma chave de impacto, com tudo na mala",
+      "kicker": "KITS 18V",
+      "itens": [
+        {
+          "modelo": "PACK335",
+          "descricao": "Super: martelo SDS-Plus + rebarbadora + berbequim sem escovas, bateria 5,0 Ah e mala",
+          "preco": "779,52 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/57.webp"
+        },
+        {
+          "modelo": "PACK336",
+          "descricao": "Básico: martelo SDS-Plus + rebarbadora + berbequim, bateria 4,0 Ah e saco",
+          "preco": "598,56 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/58.webp"
+        },
+        {
+          "modelo": "PACK331",
+          "descricao": "Chave de impacto 1/2\" 1627 Nm, 3 baterias 5,0 Ah, carregador e saco",
+          "preco": "612,48 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/53.webp"
+        }
+      ]
+    },
+    {
+      "titulo": "Kits completos, prontos a trabalhar",
+      "kicker": "BERBEQUINS E CHAVES 18V",
+      "itens": [
+        {
+          "modelo": "BSB 18G4-202C",
+          "descricao": "Berbequim combi 4.ª geração · 2× 2,0 Ah e carregador",
+          "preco": "208,80 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/29.webp"
+        },
+        {
+          "modelo": "BSB 18C3BL-502C",
+          "descricao": "Percussão, sem escovas, 110 Nm · 2× 5,0 Ah, carregador e mala",
+          "preco": "375,84 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/33.webp"
+        },
+        {
+          "modelo": "BSB 18BL2-602K",
+          "descricao": "Percussão, sem escovas, 141 Nm · 2× 6,0 Ah, carregador e mala",
+          "preco": "515,04 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/34.webp"
+        },
+        {
+          "modelo": "BSS 18MTF12BL-402C",
+          "descricao": "Chave de impacto 785 Nm · 2× 4,0 Ah, carregador e mala",
+          "preco": "396,72 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/36.webp"
+        }
+      ]
+    },
+    {
+      "titulo": "Com fio ou a bateria",
+      "kicker": "MARTELOS SDS-PLUS",
+      "itens": [
+        {
+          "modelo": "BBH 18BL2-502C",
+          "descricao": "18V sem escovas · 2× 5,0 Ah, carregador e mala",
+          "preco": "522,00 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/28.webp"
+        },
+        {
+          "modelo": "BBH 18C-0",
+          "descricao": "18V compacto · só máquina",
+          "preco": "207,41 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/26.webp"
+        },
+        {
+          "modelo": "KH24IE",
+          "descricao": "Martelo combinado 800 W · 2,4 J",
+          "preco": "153,12 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/07.webp"
+        },
+        {
+          "modelo": "BH 24IE",
+          "descricao": "Martelo rotativo 800 W · 2,4 J",
+          "preco": "139,20 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/08.webp"
+        }
+      ]
+    },
+    {
+      "titulo": "Do acabamento ao corte pesado",
+      "kicker": "REBARBADORAS",
+      "itens": [
+        {
+          "modelo": "WS8-125S",
+          "descricao": "125 mm · 800 W",
+          "preco": "58,46 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/14.webp"
+        },
+        {
+          "modelo": "WS12-125S",
+          "descricao": "125 mm · 1200 W",
+          "preco": "83,52 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/16.webp"
+        },
+        {
+          "modelo": "WS22-230DMS",
+          "descricao": "230 mm · 2200 W",
+          "preco": "114,14 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/11.webp"
+        },
+        {
+          "modelo": "BEWS 18-125BLPX2-502C",
+          "descricao": "18V sem escovas · 125 mm · 2× 5,0 Ah, carregador e mala",
+          "preco": "466,32 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/39.webp"
+        }
+      ]
+    },
+    {
+      "titulo": "Mais autonomia para as máquinas que já tem",
+      "kicker": "BATERIAS PRO18V",
+      "itens": [
+        {
+          "modelo": "L1850SHD",
+          "descricao": "Bateria 18V 5,0 Ah HD",
+          "preco": "111,36 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/43.webp"
+        },
+        {
+          "modelo": "L1860SHD",
+          "descricao": "Bateria 18V 6,0 Ah HD",
+          "preco": "153,12 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/44.webp"
+        },
+        {
+          "modelo": "L1880SHD",
+          "descricao": "Bateria 18V 8,0 Ah HD",
+          "preco": "178,18 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/45.webp"
+        },
+        {
+          "modelo": "SETLL1850SHD",
+          "descricao": "Starter kit: 2× 5,0 Ah · carregador e saco",
+          "preco": "278,40 €",
+          "novidade": false,
+          "imagem": "/images/campanhas/aeg-natal/46.webp"
+        }
+      ]
+    }
+  ],
+  "restantes": 32,
+  "termos": "Válido até 31 de dezembro de 2026 ou até esgotar o stock. Preços com IVA incluído (Açores). Imagens ilustrativas."
+}

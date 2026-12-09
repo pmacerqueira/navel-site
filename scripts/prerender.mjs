@@ -89,9 +89,13 @@ try {
   const { default: puppeteer } = await import('puppeteer')
   const browser = await puppeteer.launch({
     headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    args: ['--no-sandbox', '--disable-setuid-sandbox', '--lang=pt-PT'],
   })
   const page = await browser.newPage()
+  await page.evaluateOnNewDocument(() => {
+    Object.defineProperty(Navigator.prototype, 'language', { get: () => 'pt-PT' })
+    Object.defineProperty(Navigator.prototype, 'languages', { get: () => ['pt-PT', 'pt'] })
+  })
   await page.setViewport({ width: 1280, height: 900 })
 
   for (const route of ROUTES) {
@@ -109,8 +113,9 @@ try {
       },
       { timeout: 90000 },
     )
-    /* O Facebook lê o HTML sem JavaScript: retirar as meta OG/Twitter genéricas
-       do index.html quando a página definiu as suas (react-helmet, data-rh). */
+    /* O Facebook e o Google lêem o HTML sem voltar a executar JavaScript.
+       O index.html traz description, canonical, OG e Twitter da homepage.
+       Quando o react-helmet já definiu as da página (data-rh), ficam só essas. */
     await page.evaluate(() => {
       const key = (el) => el.getAttribute('property') || el.getAttribute('name')
       const managed = new Set(
@@ -121,7 +126,40 @@ try {
         .forEach((el) => {
           if (managed.has(key(el))) el.remove()
         })
+      if (document.head.querySelector('meta[name="description"][data-rh]')) {
+        document.head
+          .querySelectorAll('meta[name="description"]:not([data-rh])')
+          .forEach((el) => el.remove())
+      }
+      if (document.head.querySelector('link[rel="canonical"][data-rh]')) {
+        document.head
+          .querySelectorAll('link[rel="canonical"]:not([data-rh])')
+          .forEach((el) => el.remove())
+      }
     })
+    const seo = await page.evaluate(() => ({
+      title: document.title,
+      descriptions: [...document.head.querySelectorAll('meta[name="description"]')].map((el) =>
+        el.getAttribute('content'),
+      ),
+      canonicals: [...document.head.querySelectorAll('link[rel="canonical"]')].map((el) =>
+        el.getAttribute('href'),
+      ),
+    }))
+    if (seo.descriptions.length !== 1 || seo.canonicals.length !== 1) {
+      throw new Error(
+        `[prerender] ${route}: esperava 1 description e 1 canonical, veio ${JSON.stringify(seo)}`,
+      )
+    }
+    if (route !== '/' && (seo.canonicals[0] === 'https://navel.pt/' || seo.canonicals[0] === 'https://navel.pt')) {
+      throw new Error(`[prerender] ${route}: canonical ainda é o da homepage (${seo.canonicals[0]})`)
+    }
+    if (seo.descriptions.some((d) => !d || d.startsWith('seo.'))) {
+      throw new Error(`[prerender] ${route}: description por resolver (${seo.descriptions[0]})`)
+    }
+    if (seo.canonicals[0].includes('?')) {
+      throw new Error(`[prerender] ${route}: canonical PT não deve levar ?lng (${seo.canonicals[0]})`)
+    }
     const html = await page.content()
     if (route === '/') {
       writeFileSync(join(dist, 'index.html'), html)

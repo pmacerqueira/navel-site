@@ -16,7 +16,8 @@ import { getCampaign } from '../data/campanhas'
 
 const OG_IMAGE = `${CANONICAL_ORIGIN}/images/og-image.png`
 const LEGAL_NAME = 'José Gonçalves Cerqueira (NAVEL-AÇORES), Lda.'
-const HOME_TITLE = `${LEGAL_NAME} | Máquinas, Ferramentas e Acessórios Industriais | Ponta Delgada`
+/** Cabe no resultado do Google (~60 caracteres). O nome legal fica no rodapé e no JSON-LD. */
+const HOME_TITLE = 'Navel Açores | Ferramentas e máquinas em Ponta Delgada'
 
 const TITLE_SUFFIX = ` | ${LEGAL_NAME} | Ponta Delgada`
 

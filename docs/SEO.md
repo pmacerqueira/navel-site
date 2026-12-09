@@ -26,9 +26,10 @@ Resumo do que está implementado e como manter. O site está otimizado para rank
 
 ### Por rota (`PageTitle.jsx` + `react-helmet-async`)
 
-- **`<title>`** — home com título longo institucional (razão social **José Gonçalves Cerqueira (NAVEL-AÇORES), Lda.**); restantes: `[i18n] | José Gonçalves Cerqueira (NAVEL-AÇORES), Lda. | Ponta Delgada`; 404 com `notFound.title`.
+- **`<title>`** — home: `Navel Açores | Ferramentas e máquinas em Ponta Delgada` (curto, para caber no Google; a razão social fica no rodapé e no JSON-LD); restantes: `[i18n] | José Gonçalves Cerqueira (NAVEL-AÇORES), Lda. | Ponta Delgada`; 404 com `notFound.title`.
 - **`meta name="description"`** — home: `seo.homeDescription` nos JSON de locale; outras rotas: `lead` da página (ex. `about.lead`); 404: `seo.notFoundDescription`.
 - **`link rel="canonical"`** — `https://navel.pt` + path (ex. `/contacto`).
+- **Prerender** (`scripts/prerender.mjs`) — no HTML publicado fica só a description e o canonical da página (`data-rh`). As cópias estáticas da homepage, que vinham primeiro no `index.html`, são retiradas.
 - **`og:url`, `og:title`, `og:description`, `og:image`, Twitter Card** — espelham a página actual.
 - **`noindex, nofollow`:** `/login`, `/registar`, `/area-reservada`, `/admin`, `/aguardar-aprovacao`.
 

@@ -1,5 +1,11 @@
 # Changelog — navel-site
 
+## Metadados da Pesquisa — 2026-12-09
+
+- Título da homepage encurtado para `Navel Açores | Ferramentas e máquinas em Ponta Delgada` (54 caracteres), para o Google não mostrar só a razão social.
+- `seo.homeDescription` em PT, EN e ES. A chave em falta era o texto que saía na descrição do Open Graph.
+- O prerender passa a deixar uma única meta description e um único canonical, os da página. Antes, o da homepage ficava primeiro em Contacto, Catálogos, Milwaukee e nas outras rotas. O HTML estático sai em português mesmo que o computador do build esteja em inglês.
+
 ## Redes sociais, campanhas e medição — 2026-11-11
 
 Tudo publicado em www.navel.pt (deploy `deploy:site` com a edição 02 das CGVS posta de parte); **não commitado**. Detalhe em `docs/REDES-SOCIAIS-E-MEDICAO.md`.

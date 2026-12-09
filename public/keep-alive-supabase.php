@@ -29,14 +29,42 @@
 declare(strict_types=1);
 
 header('Content-Type: text/plain; charset=utf-8');
+header('Cache-Control: no-store');
+header('X-Content-Type-Options: nosniff');
 
-const KEEPALIVE_VERSION = '1.3';
+const KEEPALIVE_VERSION = '1.4';
 const CURL_TIMEOUT_SEC = 25;
 const RPC_RETRIES = 3;
 const RPC_RETRY_WAIT_SEC = 2;
 
 $timestamp = date('Y-m-d H:i:s');
-$verbose = isset($_GET['verbose']) && $_GET['verbose'] !== '0' && $_GET['verbose'] !== '';
+$isCli = PHP_SAPI === 'cli';
+
+if (!$isCli) {
+  $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+  $rateDir = sys_get_temp_dir() . '/navel_keepalive_rate';
+  if (!is_dir($rateDir)) {
+    @mkdir($rateDir, 0700, true);
+  }
+  $rateFile = $rateDir . '/' . hash('sha256', $ip) . '.txt';
+  $now = time();
+  $window = 3600;
+  $maxHits = 6;
+  $hits = [];
+  if (is_file($rateFile)) {
+    $hits = array_filter(array_map('intval', explode("\n", (string)file_get_contents($rateFile))), static function ($t) use ($now, $window) {
+      return ($now - $t) < $window;
+    });
+  }
+  if (count($hits) >= $maxHits) {
+    http_response_code(429);
+    header('Retry-After: 3600');
+    echo "ERRO - $timestamp - demasiados pedidos\n";
+    exit(1);
+  }
+  $hits[] = $now;
+  file_put_contents($rateFile, implode("\n", $hits));
+}
 
 $projectUrl = '';
 $key = '';
@@ -133,7 +161,6 @@ for ($attempt = 1; $attempt <= RPC_RETRIES; $attempt++) {
 
 if (!$rpcOk) {
     $http = $lastRpc['http'] ?? 0;
-    $snippet = isset($lastRpc['body']) ? substr(preg_replace('/\s+/', ' ', $lastRpc['body']), 0, 280) : '';
     $curlErr = $lastRpc['error'] ?? '';
     if ($curlErr !== '') {
         echo "ERRO - $timestamp - RPC keep_alive_ping: curl: $curlErr\n";
@@ -141,9 +168,6 @@ if (!$rpcOk) {
         echo "ERRO - $timestamp - HTTP $http - Função ou RPC em falta. Executar docs/supabase-keep-alive-rpc.sql no Supabase SQL Editor.\n";
     } else {
         echo "ERRO - $timestamp - RPC keep_alive_ping falhou após " . RPC_RETRIES . " tentativas (HTTP $http). Verificar chave anon e URL do projecto.\n";
-    }
-    if ($snippet !== '' && $verbose) {
-        echo "Resposta: $snippet\n";
     }
     http_response_code(503);
     exit(1);
@@ -161,7 +185,4 @@ if ($health['ok']) {
 }
 
 echo "OK_RPC - $timestamp - rpc(keep_alive_ping) HTTP {$lastRpc['http']}; AVISO {$healthLine} [v" . KEEPALIVE_VERSION . "]\n";
-if ($verbose && $health['body'] !== '') {
-    echo 'auth body: ' . substr(preg_replace('/\s+/', ' ', $health['body']), 0, 200) . "\n";
-}
 exit(0);

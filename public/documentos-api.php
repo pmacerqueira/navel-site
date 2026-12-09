@@ -909,13 +909,16 @@ function n_doc_action_list(string $rootReal, string $rel, array $permissions, st
 
 function n_doc_mime_allows_inline(string $mime): bool
 {
-    if ($mime === 'application/pdf') {
-        return true;
-    }
-    if ($mime !== '' && strncmp($mime, 'image/', 6) === 0) {
-        return true;
-    }
-    return false;
+    $mime = strtolower(trim(explode(';', $mime, 2)[0]));
+    // Allowlist: SVG (e HTML mal detectado como image/*) abre como documento
+    // e executa script no mesmo domínio da área reservada.
+    return in_array($mime, [
+        'application/pdf',
+        'image/jpeg',
+        'image/png',
+        'image/gif',
+        'image/webp',
+    ], true);
 }
 
 function n_doc_detect_mime(string $absPath): string
@@ -1104,8 +1107,16 @@ function n_doc_action_download(string $rootReal, string $rel, bool $inline = fal
     }
 
     $basename = basename($abs);
+    $mime = strtolower(trim(explode(';', $mime, 2)[0]));
+    if ($mime === '' || str_contains($mime, "\n") || str_contains($mime, "\r")) {
+        $mime = 'application/octet-stream';
+    }
     header('Content-Type: ' . $mime);
+    header('X-Content-Type-Options: nosniff');
     $useInline = $inline && n_doc_mime_allows_inline($mime);
+    if ($useInline && str_starts_with($mime, 'image/')) {
+        header("Content-Security-Policy: default-src 'none'; style-src 'none'; sandbox");
+    }
     $disp = $useInline ? 'inline' : 'attachment';
     header('Content-Disposition: ' . $disp . '; filename="' . rawurlencode($basename) . '"; filename*=UTF-8\'\'' . rawurlencode($basename));
     header('Content-Length: ' . (string)filesize($abs));

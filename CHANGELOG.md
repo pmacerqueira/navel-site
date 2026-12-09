@@ -1,5 +1,12 @@
 # Changelog — navel-site
 
+## Auditoria de segurança — 2026-12-09
+
+- **`.htaccess`:** sem listagem de pastas; HTTP directo bloqueado a `documentos-api-config.php`, `*.secret.php` e cópias `.bak`/`.old`/`.phps`. O PHP continua a incluí-los no servidor. Cabeçalhos: sem `X-Powered-By`, `Cross-Origin-Opener-Policy`, `X-Permitted-Cross-Domain-Policies`. O CSP (Facebook, GTM, Analytics) mantém-se.
+- **`send-contact.php`:** só aceita POST vindo de `https://navel.pt` (ou www); campo invisível `company_website` ignorado; o `From` passa a ser `comercial@navel.pt` e o visitante fica só em `Reply-To`; deixa de anunciar a versão do PHP.
+- **`keep-alive-supabase.php`:** deixa de devolver o corpo das respostas do Supabase; no máximo 6 pedidos por hora e por IP.
+- **`documentos-api.php`:** pré-visualização só para PDF, JPEG, PNG, GIF e WebP. SVG deixa de abrir no mesmo domínio (evita script na área reservada).
+
 ## Metadados da Pesquisa — 2026-12-09
 
 - Título da homepage: `Navel Açores Lda | Máquinas, ferramentas e equipamentos industriais` (`seo.homeTitle` em PT, EN e ES, e o mesmo texto no `index.html`).

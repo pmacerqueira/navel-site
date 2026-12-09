@@ -9,12 +9,29 @@
 header('Content-Type: text/html; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
+header('Cache-Control: no-store');
 
 /** URL canónica do site (sem www), alinhada com .htaccess e meta tags */
 $siteOrigin = 'https://navel.pt';
+$allowedOrigins = ['https://navel.pt', 'https://www.navel.pt'];
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
   header('Location: ' . $siteOrigin . '/contacto?error=method');
+  exit;
+}
+
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+$referer = $_SERVER['HTTP_REFERER'] ?? '';
+$originOk = in_array($origin, $allowedOrigins, true);
+$refererOk = false;
+foreach ($allowedOrigins as $allowed) {
+  if (str_starts_with($referer, $allowed . '/')) {
+    $refererOk = true;
+    break;
+  }
+}
+if (!$originOk && !$refererOk) {
+  http_response_code(403);
   exit;
 }
 
@@ -47,6 +64,12 @@ $maxName = 200;
 $maxSubject = 300;
 $maxMessage = 10000;
 
+// Honeypot: bots preenchem; pessoas não vêem o campo. Resposta igual a sucesso.
+if (trim((string)($_POST['company_website'] ?? '')) !== '') {
+  header('Location: ' . $siteOrigin . '/contacto?sent=1');
+  exit;
+}
+
 $name    = trim($_POST['name'] ?? '');
 $email   = trim($_POST['email'] ?? '');
 $subject = trim($_POST['subject'] ?? '');
@@ -77,10 +100,11 @@ $subjectRaw = '[Orçamento] ' . $subject;
 $subjectLine = '=?UTF-8?B?' . base64_encode($subjectRaw) . '?=';
 $body = "Mensagem:\n\n" . $message . "\n\n---\nDe: " . $name . "\nEmail: " . $email;
 
-$headers = "From: " . $email . "\r\n";
+// From fixo no domínio: o e-mail do visitante vai só em Reply-To.
+// Evita injecção de cabeçalhos e que o servidor envie em nome de terceiros.
+$headers = "From: Navel Site <comercial@navel.pt>\r\n";
 $headers .= "Reply-To: " . $email . "\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-$headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 
 $sent = false;
 try {

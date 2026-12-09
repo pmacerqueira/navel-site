@@ -13,11 +13,25 @@
 #   RewriteRule ^ - [E=SUPABASE_ANON_KEY:eyJ...]
 # </IfModule>
 
+# Sem listagem de pastas
+Options -Indexes
+
 # Bloquear acesso a ficheiros sensíveis
 <FilesMatch "^\.">
   Require all denied
 </FilesMatch>
 <FilesMatch "\.(env|log|sql)$">
+  Require all denied
+</FilesMatch>
+# Segredos PHP: o include() do próprio site continua a funcionar.
+# O pedido HTTP directo (e cópias .bak) não.
+<FilesMatch "(?i)^(documentos-api-config(?:\.sample)?\.php|keep-alive-supabase\.secret\.php)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.secret\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "(?i)\.(bak|old|orig|save|swp|phps)$">
   Require all denied
 </FilesMatch>
 
@@ -71,11 +85,13 @@
 
 # Segurança: headers de proteção
 <IfModule mod_headers.c>
+  Header always unset X-Powered-By
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
-  Header set X-XSS-Protection "1; mode=block"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
-  Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header set X-Permitted-Cross-Domain-Policies "none"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
   # HSTS — só é aplicado sobre HTTPS (o rewrite acima força HTTPS de qualquer forma).
   # max-age=63072000 (2 anos) + includeSubDomains + preload (candidato a hstspreload.org).
   Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" "expr=%{HTTPS} == 'on'"

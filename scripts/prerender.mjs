@@ -103,15 +103,29 @@ try {
     process.stdout.write(`[prerender] ${url}\n`)
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 })
     await page.waitForFunction(
-      () => {
+      (expectedRoute) => {
         const m = document.querySelector('main#main-content')
         if (!m) return false
         /* A faixa de campanha e as migalhas aparecem antes da página (lazy) carregar. */
         const page = m.cloneNode(true)
         page.querySelectorAll('.campaign-banner, .breadcrumbs').forEach((el) => el.remove())
-        return page.textContent.trim().length > 40
+        if (page.textContent.trim().length <= 40) return false
+        /* react-helmet-async escreve o <head> num efeito, depois do conteúdo. */
+        const canon = document.querySelector('link[rel="canonical"][data-rh]')
+        if (!canon) return false
+        const href = canon.getAttribute('href') || ''
+        if (
+          expectedRoute !== '/' &&
+          (href === 'https://navel.pt/' || href === 'https://navel.pt')
+        ) {
+          return false
+        }
+        const desc = document.querySelector('meta[name="description"][data-rh]')
+        const content = desc?.getAttribute('content') || ''
+        return Boolean(content) && !content.startsWith('seo.')
       },
       { timeout: 90000 },
+      route,
     )
     /* O Facebook e o Google lêem o HTML sem voltar a executar JavaScript.
        O index.html traz description, canonical, OG e Twitter da homepage.

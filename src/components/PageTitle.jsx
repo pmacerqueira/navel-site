@@ -16,12 +16,11 @@ import { getCampaign } from '../data/campanhas'
 
 const OG_IMAGE = `${CANONICAL_ORIGIN}/images/og-image.png`
 const LEGAL_NAME = 'José Gonçalves Cerqueira (NAVEL-AÇORES), Lda.'
-/** Cabe no resultado do Google (~60 caracteres). O nome legal fica no rodapé e no JSON-LD. */
-const HOME_TITLE = 'Navel Açores | Ferramentas e máquinas em Ponta Delgada'
 
 const TITLE_SUFFIX = ` | ${LEGAL_NAME} | Ponta Delgada`
 
 const ROUTE_CONFIG = {
+  // seo.homeTitle: «Navel Açores Lda | Máquinas, ferramentas e equipamentos industriais»
   '/': { titleMode: 'home', descriptionKey: 'seo.homeDescription' },
   '/sobre': { titleKey: 'about.title', descriptionKey: 'about.lead' },
   '/produtos': { titleKey: 'products.title', descriptionKey: 'products.lead' },
@@ -93,7 +92,7 @@ export default function PageTitle() {
 
   const fullTitle = config
     ? config.titleMode === 'home'
-      ? HOME_TITLE
+      ? t('seo.homeTitle')
       : `${config.title || t(config.titleKey)}${TITLE_SUFFIX}`
     : `${t('notFound.title')}${TITLE_SUFFIX}`
 

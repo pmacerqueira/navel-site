@@ -2,7 +2,7 @@
 
 ## Metadados da Pesquisa — 2026-12-09
 
-- Título da homepage encurtado para `Navel Açores | Ferramentas e máquinas em Ponta Delgada` (54 caracteres), para o Google não mostrar só a razão social.
+- Título da homepage: `Navel Açores Lda | Máquinas, ferramentas e equipamentos industriais` (`seo.homeTitle` em PT, EN e ES, e o mesmo texto no `index.html`).
 - `seo.homeDescription` em PT, EN e ES. A chave em falta era o texto que saía na descrição do Open Graph.
 - O prerender passa a deixar uma única meta description e um único canonical, os da página. Antes, o da homepage ficava primeiro em Contacto, Catálogos, Milwaukee e nas outras rotas. O HTML estático sai em português mesmo que o computador do build esteja em inglês.
 

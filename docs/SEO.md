@@ -10,6 +10,7 @@ Resumo do que está implementado e como manter. O site está otimizado para rank
 
 - **HTTPS** forçado.
 - **301** de `www.navel.pt` → `https://navel.pt` (alinhado com `canonical` e OG no HTML).
+- **Barra final:** o prerender grava cada página como pasta (`contacto/index.html`). O canónico, o `og:url` e o sitemap são **sem** barra (`https://navel.pt/contacto`). O `.htaccess` desliga o acrescento automático da barra (`DirectorySlash Off`), faz **301** de `/contacto/` para `/contacto` e serve o `index.html` da pasta nesse endereço. A homepage fica `https://navel.pt/`. `/api/` e `/manut/` não entram nesta regra (`/manut` volta a `/manut/`). `/contactos` faz 301 para `/contacto`.
 - **SPA fallback:** pedidos que não correspondem a ficheiros ou pastas reais são servidos com `index.html` (rotas limpas com **BrowserRouter**).
 - **MIME:** `application/xml` para `.xml` (sitemap).
 

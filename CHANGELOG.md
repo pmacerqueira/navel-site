@@ -1,5 +1,9 @@
 # Changelog — navel-site
 
+## Canónico sem barra — 2026-12-14
+
+- **`public/.htaccess`:** a página prerender (pasta com `index.html`) passa a responder 200 no endereço sem barra, o mesmo do `canonical`, do `og:url` e do sitemap. A forma com barra faz 301 para essa. Antes o servidor fazia o contrário (200 com barra, 301 sem barra) e a Search Console tratava as duas como páginas diferentes. Vale para todas as rotas do prerender, incluindo `/marcas`, `/istobal`, `/rgpd` e `/campanhas/…`. `/contactos` aponta para `/contacto`. A homepage, `/api/` e `/manut/` mantêm-se.
+
 ## Auditoria de segurança — 2026-12-09
 
 - **`.htaccess`:** sem listagem de pastas; HTTP directo bloqueado a `documentos-api-config.php`, `*.secret.php` e cópias `.bak`/`.old`/`.phps`. O PHP continua a incluí-los no servidor. Cabeçalhos: sem `X-Powered-By`, `Cross-Origin-Opener-Policy`, `X-Permitted-Cross-Domain-Policies`. O CSP (Facebook, GTM, Analytics) mantém-se.

@@ -40,6 +40,13 @@ Options -Indexes
   AddType application/xml .xml
 </IfModule>
 
+# O prerender cria uma pasta por página. Sem isto, o Apache/LiteSpeed acrescenta
+# a barra (301) e anula o 301 inverso para o canónico sem barra — ciclo.
+# /manut e /api são repostos à mão nas regras abaixo.
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
@@ -53,11 +60,27 @@ Options -Indexes
 
   # AT_Manut / backend: no .htaccess da raiz o caminho é RELATIVO (ex.: api/data.php).
   # Usar ^api/ — não ^/api/ — senão a regra não casa e o POST cai no index.html → 405.
-  RewriteRule ^api/ - [L]
+  # /manut/ fica de fora da regra da barra: o PWA usa a pasta com barra.
+  # Com DirectorySlash Off, /manut (sem barra) tem de voltar a /manut/ à mão.
+  RewriteRule ^manut$ /manut/ [R=301,L]
+  RewriteRule ^api(/|$) - [L]
+  RewriteRule ^manut/ - [L]
 
-  # Alias /contactos → página canónica /contacto/ (directório prerender).
+  # Alias /contactos → canónico sem barra (o mesmo que o link rel=canonical).
   # Sem este 301, o fallback SPA abaixo entrega o index.html da home (HTTP 200).
-  RewriteRule ^contactos/?$ /contacto/ [R=301,L]
+  RewriteRule ^contactos/?$ /contacto [R=301,L]
+
+  # Páginas do prerender são pastas com index.html (ex.: contacto/index.html).
+  # O canónico, o og:url e o sitemap são sem barra. Sem estas regras o servidor
+  # responde 200 na forma com barra e 301 na sem barra — o Google fica com a barra.
+  # 301: /contacto/ → /contacto, quando existe contacto/index.html.
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Pedido sem barra: servir esse index.html. O endereço no browser não muda.
+  # [END] impede que o passe seguinte volte a ver a pasta e reponha a barra.
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^(.+[^/])$ $1/index.html [END]
 
   # SPA: pedidos que não são ficheiros/pastas reais → index.html
   RewriteCond %{REQUEST_FILENAME} !-f

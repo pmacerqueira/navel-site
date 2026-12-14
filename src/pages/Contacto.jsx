@@ -15,7 +15,14 @@ const FAQ_ITEMS = [
 
 export default function Contacto() {
   const { t } = useTranslation()
-  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: '',
+    message: '',
+    consent: false,
+  })
   const [openFaq, setOpenFaq] = useState(null)
   const [feedback, setFeedback] = useState(null) // 'success' | 'error' | null
   const [submitting, setSubmitting] = useState(false)
@@ -42,8 +49,12 @@ export default function Contacto() {
   const handleQuoteSubmit = (e) => {
     e.preventDefault()
     if (submitting) return
-    setSubmitting(true)
     const formEl = e.target
+    if (!formEl.consent?.checked) {
+      formEl.reportValidity()
+      return
+    }
+    setSubmitting(true)
     const origem = getOrigin()
     if (origem && !formEl.message.value.includes('Origem da visita:')) {
       formEl.message.value = `${formEl.message.value}\n\n---\nOrigem da visita: ${origem}`
@@ -103,7 +114,7 @@ export default function Contacto() {
               />
             </div>
             <div className="quote-form__row">
-              <label htmlFor="quote-phone">{t('contact.phone')}</label>
+              <label htmlFor="quote-phone">{t('contact.quoteFormPhone')}</label>
               <input
                 id="quote-phone"
                 name="phone"
@@ -135,6 +146,28 @@ export default function Contacto() {
                 value={form.message}
                 onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
               />
+            </div>
+            <div className="quote-form__consent">
+              <input
+                id="quote-consent"
+                name="consent"
+                type="checkbox"
+                value="1"
+                required
+                checked={form.consent}
+                onChange={(e) => setForm((f) => ({ ...f, consent: e.target.checked }))}
+              />
+              <label htmlFor="quote-consent">
+                {t('contact.quoteFormConsentBefore')}{' '}
+                <Link
+                  to="/privacidade"
+                  className="quote-form__consent-link"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {t('contact.quoteFormPrivacyLink')}
+                </Link>
+                .
+              </label>
             </div>
             <button type="submit" className="btn btn--primary" disabled={submitting}>
               {submitting ? t('auth.loading') : t('contact.quoteFormSubmit')}

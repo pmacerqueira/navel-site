@@ -14,7 +14,10 @@ export default function Footer() {
 
   async function handleNewsletterSubmit(e) {
     e.preventDefault()
-    if (e.target.website?.value) return
+    if (String(e.target.navel_nl_hp?.value || '').trim() !== '') {
+      setStatus('failed')
+      return
+    }
     const trimmed = email.trim()
     const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)
     if (!valid) {
@@ -103,7 +106,7 @@ export default function Footer() {
                 required
                 aria-label={t('footer.newsletterPlaceholder')}
               />
-              <input type="text" name="website" tabIndex={-1} autoComplete="off" className="visually-hidden" aria-hidden="true" />
+              <input type="text" name="navel_nl_hp" tabIndex={-1} autoComplete="new-password" className="visually-hidden" aria-hidden="true" />
               <button type="submit" className="btn btn--outline btn--sm footer__newsletter-btn" disabled={status === 'sending'}>
                 {t('footer.newsletterSubmit')}
               </button>

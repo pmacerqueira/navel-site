@@ -90,7 +90,7 @@ export default function Contacto() {
             </div>
           )}
           <form className="quote-form" onSubmit={handleQuoteSubmit} action="/send-contact.php" method="POST">
-            <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="visually-hidden" aria-hidden="true" />
+            <input type="text" name="navel_hp" tabIndex={-1} autoComplete="new-password" className="visually-hidden" aria-hidden="true" />
             <div className="quote-form__row">
               <label htmlFor="quote-name">{t('contact.quoteFormName')}</label>
               <input

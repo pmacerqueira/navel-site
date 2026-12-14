@@ -37,6 +37,17 @@ if (!$originOk && !$refererOk) {
   exit;
 }
 
+// Honeypot: bots preenchem; pessoas não vêem o campo.
+// `navel_hp` não parece um site — `company_website` era preenchido pelo
+// autofill do Chrome e o pedido real saía com ?sent=1 sem e-mail.
+// O nome antigo continua recusado (bots e HTML em cache). Sem agradecimento.
+$honeypotFilled = trim((string)($_POST['navel_hp'] ?? '')) !== ''
+  || trim((string)($_POST['company_website'] ?? '')) !== '';
+if ($honeypotFilled) {
+  header('Location: ' . $siteOrigin . '/contacto?error=send');
+  exit;
+}
+
 // ——— Rate limit: máx. 5 envios por 15 minutos por IP ———
 $ip = $_SERVER['REMOTE_ADDR'] ?? '';
 $rateDir = sys_get_temp_dir() . '/navel_contact_rate';
@@ -66,12 +77,6 @@ $maxName = 200;
 $maxSubject = 300;
 $maxMessage = 10000;
 $maxPhone = 40;
-
-// Honeypot: bots preenchem; pessoas não vêem o campo. Resposta igual a sucesso.
-if (trim((string)($_POST['company_website'] ?? '')) !== '') {
-  header('Location: ' . $siteOrigin . '/contacto?sent=1');
-  exit;
-}
 
 $name    = trim($_POST['name'] ?? '');
 $email   = trim($_POST['email'] ?? '');

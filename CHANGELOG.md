@@ -1,5 +1,10 @@
 # Changelog — navel-site
 
+## Contacto — honeypot sem falso sucesso — 2026-12-14
+
+- **Pedido de orçamento:** o campo invisível deixa de se chamar `company_website` (o Chrome preenchia-o como site) e passa a `navel_hp`, com `autocomplete="new-password"`. Se vier preenchido, o PHP não envia o e-mail e não redirecciona para `?sent=1`; o visitante vê o erro genérico de envio. O nome antigo continua recusado. A verificação de origem e a caixa de consentimento mantêm-se.
+- **Newsletter:** o campo invisível deixa de se chamar `website` e passa a `navel_nl_hp`, com o mesmo autocomplete. Se vier preenchido, a inscrição não é gravada e aparece a mensagem de falha, sem o agradecimento.
+
 ## Contacto — quem escreveu no assunto — 2026-12-14
 
 - **`send-contact.php`:** o assunto passa a `[Orçamento] Nome <email@cliente>`. O `From` continua `Navel Site <comercial@navel.pt>` (SPF/DKIM). O `Reply-To` continua o e-mail do visitante. O corpo começa com nome, e-mail, telefone, assunto e mensagem. A verificação de origem e o honeypot `company_website` mantêm-se.

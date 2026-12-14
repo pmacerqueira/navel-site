@@ -2,6 +2,7 @@
 /**
  * Envio de formulário de contacto — Navel
  * Recebe POST e envia email para comercial@navel.pt
+ * Assunto: [Orçamento] Nome <email@cliente>
  * Requer PHP no servidor (cPanel).
  *
  * Segurança: sanitização de inputs, rate limit por IP, sem expor erros ao utilizador.
@@ -63,6 +64,7 @@ file_put_contents($rateFile, implode("\n", array_slice($attempts, -$maxRequests)
 $maxName = 200;
 $maxSubject = 300;
 $maxMessage = 10000;
+$maxPhone = 40;
 
 // Honeypot: bots preenchem; pessoas não vêem o campo. Resposta igual a sucesso.
 if (trim((string)($_POST['company_website'] ?? '')) !== '') {
@@ -74,11 +76,13 @@ $name    = trim($_POST['name'] ?? '');
 $email   = trim($_POST['email'] ?? '');
 $subject = trim($_POST['subject'] ?? '');
 $message = trim($_POST['message'] ?? '');
+$phone   = trim((string)($_POST['phone'] ?? $_POST['telefone'] ?? ''));
 
 $name    = mb_substr(strip_tags($name), 0, $maxName);
 $email   = filter_var($email, FILTER_SANITIZE_EMAIL);
 $subject = mb_substr(strip_tags($subject), 0, $maxSubject);
 $message = mb_substr(strip_tags($message), 0, $maxMessage);
+$phone   = mb_substr(strip_tags($phone), 0, $maxPhone);
 
 if (empty($name) || empty($email) || empty($subject) || empty($message)) {
   header('Location: ' . $siteOrigin . '/contacto?error=missing');
@@ -94,11 +98,24 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 $email = str_replace(["\r", "\n", "\0"], '', $email);
 $name = str_replace(["\r", "\n", "\0"], '', $name);
 $subject = str_replace(["\r", "\n", "\0"], '', $subject);
+$phone = str_replace(["\r", "\n", "\0"], '', $phone);
 
 $to = 'comercial@navel.pt';
-$subjectRaw = '[Orçamento] ' . $subject;
+// Assunto identifica quem escreveu. O From fica no domínio para SPF/DKIM.
+$subjectName = trim(str_replace(['<', '>', '"'], '', $name));
+if (mb_strlen($subjectName) > 80) {
+  $subjectName = mb_substr($subjectName, 0, 79) . '…';
+}
+$subjectRaw = '[Orçamento] ' . $subjectName . ' <' . $email . '>';
 $subjectLine = '=?UTF-8?B?' . base64_encode($subjectRaw) . '?=';
-$body = "Mensagem:\n\n" . $message . "\n\n---\nDe: " . $name . "\nEmail: " . $email;
+$phoneLine = $phone !== '' ? $phone : 'não indicado';
+$body = "Nome: " . $name . "\n"
+  . "Email: " . $email . "\n"
+  . "Telefone: " . $phoneLine . "\n"
+  . "Assunto: " . $subject . "\n"
+  . "\n"
+  . "Mensagem:\n"
+  . $message . "\n";
 
 // From fixo no domínio: o e-mail do visitante vai só em Reply-To.
 // Evita injecção de cabeçalhos e que o servidor envie em nome de terceiros.

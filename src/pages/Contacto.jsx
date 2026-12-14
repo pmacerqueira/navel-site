@@ -15,7 +15,7 @@ const FAQ_ITEMS = [
 
 export default function Contacto() {
   const { t } = useTranslation()
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
   const [openFaq, setOpenFaq] = useState(null)
   const [feedback, setFeedback] = useState(null) // 'success' | 'error' | null
   const [submitting, setSubmitting] = useState(false)
@@ -100,6 +100,18 @@ export default function Contacto() {
                 required
                 value={form.email}
                 onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+              />
+            </div>
+            <div className="quote-form__row">
+              <label htmlFor="quote-phone">{t('contact.phone')}</label>
+              <input
+                id="quote-phone"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                inputMode="tel"
+                value={form.phone}
+                onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
               />
             </div>
             <div className="quote-form__row">

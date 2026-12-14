@@ -40,12 +40,12 @@ Options -Indexes
   AddType application/xml .xml
 </IfModule>
 
-# O prerender cria uma pasta por página. Sem isto, o Apache/LiteSpeed acrescenta
-# a barra (301) e anula o 301 inverso para o canónico sem barra — ciclo.
-# /manut e /api são repostos à mão nas regras abaixo.
-<IfModule mod_dir.c>
-  DirectorySlash Off
-</IfModule>
+# Apache: sem isto, o mod_dir faz 301 da pasta sem barra para a com barra e
+# entra em ciclo com o 301 inverso abaixo. Fora de IfModule — no LiteSpeed o
+# IfModule não filtra, e DirectorySlash Off é directiva não suportada (ignorada).
+# No LiteSpeed o rewrite corre antes desse 301; a regra interna com [L] entrega
+# o index.html e o 301 da barra já não sai.
+DirectorySlash Off
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -78,9 +78,11 @@ Options -Indexes
   RewriteRule ^(.+)/$ /$1 [R=301,L]
 
   # Pedido sem barra: servir esse index.html. O endereço no browser não muda.
-  # [END] impede que o passe seguinte volte a ver a pasta e reponha a barra.
-  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
-  RewriteRule ^(.+[^/])$ $1/index.html [END]
+  # [L] no LiteSpeed pára o rewrite de vez (o [END] do Apache não). Assim o
+  # servidor não chega a emitir o 301 que voltaria a pôr a barra.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+[^/])$ $1/index.html [L]
 
   # SPA: pedidos que não são ficheiros/pastas reais → index.html
   RewriteCond %{REQUEST_FILENAME} !-f

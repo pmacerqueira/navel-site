@@ -287,8 +287,11 @@ export const ptUiPatch = {
     quoteFormLead: 'Preencha o formulário e responderemos o mais breve possível.',
     quoteFormName: 'Nome',
     quoteFormEmail: 'E-mail',
+    quoteFormPhone: 'Telefone (opcional)',
     quoteFormSubject: 'Assunto',
     quoteFormMessage: 'Mensagem',
+    quoteFormConsentBefore: 'Autorizo a NAVEL a contactar-me sobre este pedido, nos termos da',
+    quoteFormPrivacyLink: 'política de privacidade',
     quoteFormSubmit: 'Enviar pedido',
     quoteSuccess:
       'Obrigado! O seu pedido foi enviado. Responderemos o mais breve possível.',

@@ -3,6 +3,7 @@
  * Envio de formulário de contacto — Navel
  * Recebe POST e envia email para comercial@navel.pt
  * Assunto: [Orçamento] Nome <email@cliente>
+ * Sem consentimento (consent=1) não envia e-mail.
  * Requer PHP no servidor (cPanel).
  *
  * Segurança: sanitização de inputs, rate limit por IP, sem expor erros ao utilizador.
@@ -84,7 +85,10 @@ $subject = mb_substr(strip_tags($subject), 0, $maxSubject);
 $message = mb_substr(strip_tags($message), 0, $maxMessage);
 $phone   = mb_substr(strip_tags($phone), 0, $maxPhone);
 
-if (empty($name) || empty($email) || empty($subject) || empty($message)) {
+$consent = $_POST['consent'] ?? null;
+$consentGiven = is_string($consent) && trim($consent) === '1';
+
+if (empty($name) || empty($email) || empty($subject) || empty($message) || !$consentGiven) {
   header('Location: ' . $siteOrigin . '/contacto?error=missing');
   exit;
 }

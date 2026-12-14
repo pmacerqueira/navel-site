@@ -287,8 +287,11 @@ export const esUiPatch = {
     quoteFormLead: 'Rellene el formulario y le responderemos lo antes posible.',
     quoteFormName: 'Nombre',
     quoteFormEmail: 'Correo electrónico',
+    quoteFormPhone: 'Teléfono (opcional)',
     quoteFormSubject: 'Asunto',
     quoteFormMessage: 'Mensaje',
+    quoteFormConsentBefore: 'Autorizo a NAVEL a contactarme sobre esta solicitud, según la',
+    quoteFormPrivacyLink: 'política de privacidad',
     quoteFormSubmit: 'Enviar solicitud',
     quoteSuccess:
       '¡Gracias! Su solicitud se ha enviado. Le responderemos lo antes posible.',
